@@ -1,0 +1,53 @@
+{
+  "AtCoder stdin (numbers)": {
+    "prefix": "stdin",
+    "body": [
+      "use std::error::Error;",
+      "use std::io;",
+      "",
+      "/// 空白区切りの整数列として解析する。整数でない語があれば、その語を添えて失敗にする。",
+      "fn parse_ints(input: &str) -> Result<Vec<${1:i64}>, Box<dyn Error>> {",
+      "    input",
+      "        .split_whitespace()",
+      "        .map(|token| {",
+      "            token",
+      "                .parse()",
+      "                .map_err(|e| format!(\"整数として解析できません: {token} ({e})\").into())",
+      "        })",
+      "        .collect()",
+      "}",
+      "",
+      "/// 純粋な解法。標準入出力に依存しないので、そのままテストできる。",
+      "fn solve(n: $1, values: &[$1]) -> ${2:i64} {",
+      "    $0",
+      "}",
+      "",
+      "fn main() -> Result<(), Box<dyn Error>> {",
+      "    let input = io::read_to_string(io::stdin())?;",
+      "    let nums = parse_ints(&input)?;",
+      "    let [n, values @ ..] = nums.as_slice() else {",
+      "        return Err(\"入力が不足しています\".into());",
+      "    };",
+      "    println!(\"{}\", solve(*n, values));",
+      "    Ok(())",
+      "}"
+    ],
+    "description": "標準入力を全部読み、空白区切りの整数列を Result で検証してから純粋な solve に渡す"
+  },
+  "AtCoder stdin (lines)": {
+    "prefix": "stdinlines",
+    "body": [
+      "use std::error::Error;",
+      "use std::io;",
+      "",
+      "fn main() -> Result<(), Box<dyn Error>> {",
+      "    let input = io::read_to_string(io::stdin())?;",
+      "    let mut lines = input.lines();",
+      "    let ${1:header} = lines.next().ok_or(\"入力が不足しています\")?;",
+      "    $0",
+      "    Ok(())",
+      "}"
+    ],
+    "description": "標準入力を全部読み、行を順に取り出す（文字列を含む入力用）。不足は ok_or + ? で報告する"
+  }
+}
